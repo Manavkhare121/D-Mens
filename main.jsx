@@ -32,14 +32,22 @@ function SeatedGallery() {
 
 function App() {
   const [walking, setWalking] = useState(() => !prefersReducedMotion());
+  const intro = React.useRef(null);
+
+  React.useEffect(() => {
+    if (!walking) return;
+    const finish = () => setWalking(false);
+    // The intro is 3.5s long. A stalled video may never fire ended or error.
+    const timeout = setTimeout(finish, 5500);
+    intro.current.play().catch(finish);
+    return () => clearTimeout(timeout);
+  }, [walking]);
 
   return <>
-
     {walking ? <main className="runway" aria-label="Menswear model walking towards you">
-      <video className="walker" src="/stride-fix.mp4"
-        muted playsInline preload="auto"
-        onEnded={() => setWalking(false)} onError={() => setWalking(false)}
-        onCanPlay={event => { if (event.currentTarget.paused) event.currentTarget.play().catch(() => setWalking(false)); }}/>
+      <video ref={intro} className="walker" src="/stride-fix.mp4"
+        autoPlay muted playsInline preload="auto"
+        onEnded={() => setWalking(false)} onError={() => setWalking(false)}/>
     </main> : <main className="home">
       <section>
         <h1><span>D</span> Menswear</h1>
