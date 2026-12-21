@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import './style.css';
 
 const links = [
-  ['Google', 'Google Review', import.meta.env.VITE_REVIEW_URL || 'https://search.google.com/local/writereview?placeid=ChIJ214mWgBDfDkRM0iwZx1PI2U'],
+  ['Google', 'Google Review', import.meta.env.VITE_REVIEW_URL || 'https://www.google.com/search?hl=en-IN&gl=in&q=D+MEN%E2%80%99S+WEAR,+78,+Indrapuri+C+sector,+Sector+C,+BHEL,+Bhopal,+Madhya+Pradesh+462022&ludocid=9773175865530030491&lsig=AB86z5UySaLoKHbT_qOHUJYnGcZc#lrd=0x397c4326eca765f5:0x87a14bab5056999b,3'],
   ['WhatsApp', 'WhatsApp', import.meta.env.VITE_WHATSAPP_URL || 'https://wa.me/?text=D%20Menswear'],
   ['Instagram', 'Instagram', import.meta.env.VITE_INSTAGRAM_URL || 'https://www.instagram.com/dmens.in?evlk=MWhtbnB5emthcXN6eA==']
 ];
